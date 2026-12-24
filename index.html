@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101411">
+<title>PROJECT 79</title>
+<style>
+:root{color-scheme:dark;--bg:#0d110e;--panel:#171e19;--panel2:#202a23;--line:#2b382f;--text:#f1f5f1;--muted:#9aa99e;--green:#9be2a9;--green2:#3b9d59;--red:#ff8b8b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1a2920 0,#0d110e 55%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+header{padding:24px 18px 14px;max-width:900px;margin:auto}.brand{font-size:12px;letter-spacing:3px;color:var(--green);font-weight:800}.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.top h1{font-size:26px;margin:7px 0 2px}.sub{color:var(--muted);font-size:13px}
+main{max-width:900px;margin:auto;padding:0 14px 100px}.hero{background:linear-gradient(135deg,#1d3023,#17221b);border:1px solid #35523d;border-radius:22px;padding:20px;margin:12px 0 15px}.herohead{display:flex;justify-content:space-between;align-items:center}.tag{font-size:11px;color:#b6efc1;background:#294b33;padding:6px 10px;border-radius:20px}.big{font-size:38px;font-weight:850;letter-spacing:-1px;margin:12px 0 0}.big small{font-size:15px;color:var(--muted);font-weight:500}.muted{color:var(--muted)}.progress{height:9px;background:#344239;border-radius:30px;overflow:hidden;margin:14px 0 8px}.fill{height:100%;width:0;background:linear-gradient(90deg,#65bd7a,#b3efb8);border-radius:30px;transition:width .3s}.between{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:14px}.stat span{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;font-size:21px;margin-top:5px}.section{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 10px}.section h2{font-size:16px;margin:0}.btn{border:0;border-radius:12px;padding:11px 14px;font-weight:750;background:var(--green);color:#102015;cursor:pointer}.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.btn.danger{background:#482525;color:#ffd1d1}.chartbox{height:190px;padding:10px 5px 0}.chartbox canvas{width:100%;height:100%}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-size:12px;color:var(--muted)}input,textarea,select{width:100%;background:#0f1511;border:1px solid var(--line);border-radius:11px;padding:12px;color:var(--text);font:inherit;outline:none}input:focus,textarea:focus{border-color:var(--green2)}textarea{min-height:78px;resize:vertical}.formactions{grid-column:1/-1;display:flex;gap:8px}.formactions button{flex:1}
+.entry{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:13px 2px;border-bottom:1px solid var(--line)}.entry:last-child{border:0}.entry strong{font-size:15px}.entry small{display:block;color:var(--muted);margin-top:4px;font-size:11px}.entry .actions{display:flex;gap:6px}.iconbtn{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:8px 10px;border-radius:9px}
+.empty{text-align:center;color:var(--muted);padding:22px 8px;font-size:13px}.note{font-size:12px;color:var(--muted);line-height:1.7;margin:13px 2px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#111813ed;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bottom));z-index:5}nav button{background:transparent;border:0;color:var(--muted);padding:9px 13px;border-radius:12px;font:inherit;font-size:12px}nav button.active{background:#263b2b;color:var(--green)}
+.hidden{display:none!important}.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#d8f5dd;color:#122017;padding:10px 16px;border-radius:12px;z-index:10;font-size:13px;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1}
+@media(max-width:480px){.stats{gap:7px}.stat{padding:11px}.stat strong{font-size:18px}.big{font-size:34px}form{gap:9px}}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+<header><div class="top"><div><div class="brand">PERSONAL TRANSFORMATION</div><h1>PROJECT 79</h1><div class="sub">رحلة من 119 إلى 79 كغم</div></div><div class="tag">● ACTIVE</div></div></header>
+<main>
+<section id="dashboard">
+<div class="hero">
+ <div class="herohead"><span class="muted">الهدف الرئيسي</span><span class="tag">−40 KG</span></div>
+ <div class="big" id="currentWeight">119.0 <small>كغم</small></div>
+ <div class="muted" style="font-size:12px">الوزن الحالي المسجل</div>
+ <div class="progress"><div class="fill" id="progressFill"></div></div>
+ <div class="between"><span id="lostText">0 كغم مفقودة</span><span>79 كغم · الهدف</span></div>
+</div>
+<div class="stats">
+ <div class="stat"><span>المتبقي</span><strong id="remaining">40.0</strong></div>
+ <div class="stat"><span>نسبة الإنجاز</span><strong id="percent">0%</strong></div>
+ <div class="stat"><span>أيام مسجلة</span><strong id="days">0</strong></div>
+</div>
+<div class="section"><h2>منحنى الوزن</h2><span class="muted" style="font-size:11px">حسب السجلات</span></div>
+<div class="panel chartbox"><canvas id="chart"></canvas></div>
+<div class="section"><h2>آخر تسجيل</h2><button class="btn" onclick="showPage('log')">+ إضافة يوم</button></div>
+<div class="panel" id="latest"><div class="empty">بعدك ما سجلت أي يوم. ابدأ بأول تسجيل.</div></div>
+<p class="note">بياناتك تُحفظ على هذا الجهاز داخل المتصفح. لا تحذف بيانات المتصفح أو مساحة تخزين الموقع حتى لا تفقد سجلاتك. هذا التطبيق للتتبع والتنظيم، وليس بديلاً عن المشورة الطبية.</p>
+</section>
+
+<section id="log" class="hidden">
+<div class="section"><h2 id="formTitle">إضافة تسجيل يومي</h2><span class="muted" style="font-size:11px">كل يوم بسجله الخاص</span></div>
+<div class="panel">
+<form id="entryForm">
+<input type="hidden" id="editId">
+<div class="field"><label for="date">التاريخ</label><input id="date" type="date" required></div>
+<div class="field"><label for="weight">الوزن (كغم) *</label><input id="weight" type="number" min="30" max="300" step=".1" placeholder="119.0" required></div>
+<div class="field"><label for="calories">السعرات (kcal)</label><input id="calories" type="number" min="0" max="10000" placeholder="مثلاً 2000"></div>
+<div class="field"><label for="water">الماء (لتر)</label><input id="water" type="number" min="0" max="15" step=".1" placeholder="مثلاً 2.5"></div>
+<div class="field"><label for="activity">النشاط / التمرين</label><input id="activity" placeholder="مشي، مقاومة، راحة..."></div>
+<div class="field"><label for="sleep">النوم (ساعة)</label><input id="sleep" type="number" min="0" max="24" step=".5" placeholder="مثلاً 7.5"></div>
+<div class="field"><label for="waist">محيط الخصر (سم)</label><input id="waist" type="number" min="0" step=".1" placeholder="اختياري"></div>
+<div class="field"><label for="mood">الحالة / الطاقة</label><select id="mood"><option value="">اختر</option><option>ممتاز</option><option>جيد</option><option>عادي</option><option>متعب</option><option>منخفض</option></select></div>
+<div class="field full"><label for="notes">ملاحظات اليوم</label><textarea id="notes" placeholder="شنو أكلت؟ شلون كان يومك؟ أي ملاحظة تريد تحفظها..."></textarea></div>
+<div class="formactions"><button class="btn" type="submit" id="saveBtn">حفظ التسجيل</button><button class="btn secondary" type="button" onclick="resetForm()">مسح الحقول</button></div>
+</form>
+</div>
+<div class="section"><h2>سجل الأيام</h2><span class="muted" id="entryCount" style="font-size:11px"></span></div>
+<div class="panel" id="history"></div>
+</section>
+
+<section id="statsPage" class="hidden">
+<div class="section"><h2>الإحصائيات</h2></div>
+<div class="stats">
+ <div class="stat"><span>أول وزن</span><strong id="firstWeight">119</strong></div>
+ <div class="stat"><span>أفضل وزن</span><strong id="bestWeight">—</strong></div>
+ <div class="stat"><span>التغيير الكلي</span><strong id="totalChange">0</strong></div>
+</div>
+<div class="panel"><div class="section" style="margin-top:0"><h2>ملخص الرحلة</h2></div><p id="summary" class="muted" style="line-height:1.9;font-size:13px">سجّل وزنك يومياً حتى تظهر الإحصائيات.</p></div>
+<div class="section"><h2>إدارة البيانات</h2></div>
+<div class="panel">
+ <p class="muted" style="font-size:12px;line-height:1.7">تقدر تصدّر نسخة احتياطية من سجلاتك أو تستوردها لاحقاً على نفس التطبيق.</p>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn secondary" onclick="exportData()">تصدير نسخة احتياطية</button><button class="btn secondary" onclick="document.getElementById('importFile').click()">استيراد نسخة</button><input id="importFile" class="hidden" type="file" accept="application/json" onchange="importData(event)"></div>
+ <p style="margin-top:16px"><button class="btn danger" onclick="clearAll()">حذف كل السجلات</button></p>
+</div>
+</section>
+</main>
+<nav><button class="active" data-page="dashboard" onclick="showPage('dashboard')">الرئيسية</button><button data-page="log" onclick="showPage('log')">السجل اليومي</button><button data-page="statsPage" onclick="showPage('statsPage')">الإحصائيات</button></nav>
+<script>
+const KEY='project79_entries_v1';let entries=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+function save(){localStorage.setItem(KEY,JSON.stringify(entries));render()}
+function fmt(n){return Number(n).toFixed(1)}
+function sorted(){return [...entries].sort((a,b)=>a.date.localeCompare(b.date))}
+function latest(){return [...entries].sort((a,b)=>b.date.localeCompare(a.date))[0]}
+function showPage(id){['dashboard','log','statsPage'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='log')renderHistory();if(id==='statsPage')renderStats();if(id==='dashboard')drawChart()}
+function render(){const last=latest();const current=last?Number(last.weight):119;const lost=119-current;const pct=Math.max(0,Math.min(100,lost/40*100));document.getElementById('currentWeight').innerHTML=fmt(current)+' <small>كغم</small>';document.getElementById('progressFill').style.width=pct+'%';document.getElementById('lostText').textContent=fmt(lost)+' كغم مفقودة';document.getElementById('remaining').textContent=fmt(Math.max(0, current-79));document.getElementById('percent').textContent=Math.round(pct)+'%';document.getElementById('days').textContent=entries.length;
+const latestBox=document.getElementById('latest');latestBox.innerHTML=last?`<div class="entry"><div><strong>${fmt(last.weight)} كغم</strong><small>${last.date} · ${last.activity||'بدون نشاط مسجل'}</small></div><div class="muted" style="font-size:12px">${last.calories?last.calories+' kcal':''}</div></div>`:'<div class="empty">بعدك ما سجلت أي يوم. ابدأ بأول تسجيل.</div>';renderHistory();renderStats();drawChart()}
+function renderHistory(){const box=document.getElementById('history');document.getElementById('entryCount').textContent=entries.length+' تسجيل';const arr=[...entries].sort((a,b)=>b.date.localeCompare(a.date));box.innerHTML=arr.length?arr.map(e=>`<div class="entry"><div style="min-width:0"><strong>${fmt(e.weight)} كغم</strong><small>${e.date} · ${[e.calories?e.calories+' kcal':'',e.water?e.water+' لتر ماء':'',e.activity||''].filter(Boolean).join(' · ')}</small>${e.notes?`<small>${esc(e.notes)}</small>`:''}</div><div class="actions"><button class="iconbtn" onclick="editEntry('${e.id}')">تعديل</button><button class="iconbtn" onclick="deleteEntry('${e.id}')">حذف</button></div></div>`).join(''):'<div class="empty">لا توجد سجلات بعد.</div>'}
+function renderStats(){const a=sorted();const first=a[0],last=a[a.length-1];document.getElementById('firstWeight').textContent=first?fmt(first.weight):'119';document.getElementById('bestWeight').textContent=a.length?fmt(Math.min(...a.map(x=>+x.weight))):'—';document.getElementById('totalChange').textContent=first&&last?(Number(first.weight)-Number(last.weight)>=0?'-':'+')+fmt(Math.abs(first.weight-last.weight)):'0';document.getElementById('summary').textContent=a.length?`بدأت التسجيل بتاريخ ${first.date} بوزن ${fmt(first.weight)} كغم. آخر وزن مسجل ${fmt(last.weight)} كغم. عدد الأيام المسجلة ${a.length}. استمر بالتسجيل حتى تتابع اتجاه التغيير بمرور الوقت.`:'سجّل وزنك يومياً حتى تظهر الإحصائيات.'}
+function drawChart(){const c=document.getElementById('chart');if(!c||document.getElementById('dashboard').classList.contains('hidden'))return;const rect=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1;c.width=rect.width*dpr;c.height=rect.height*dpr;const x=c.getContext('2d');x.scale(dpr,dpr);const w=rect.width,h=rect.height;const a=sorted();x.clearRect(0,0,w,h);x.strokeStyle='#2b382f';x.fillStyle='#9aa99e';x.font='10px system-ui';for(let i=0;i<4;i++){let y=15+i*(h-35)/3;x.beginPath();x.moveTo(24,y);x.lineTo(w-8,y);x.stroke()}if(!a.length){x.textAlign='center';x.fillText('سجّل وزنك حتى يظهر المنحنى',w/2,h/2);return}let vals=a.map(e=>+e.weight),min=Math.min(79,...vals)-1,max=Math.max(119,...vals)+1;if(max-min<5){max+=2;min-=2}const px=i=>a.length===1?w/2:28+i*(w-48)/(a.length-1),py=v=>15+(max-v)*(h-35)/(max-min);x.strokeStyle='#9be2a9';x.lineWidth=2.5;x.beginPath();a.forEach((e,i)=>i?x.lineTo(px(i),py(+e.weight)):x.moveTo(px(i),py(+e.weight)));x.stroke();a.forEach((e,i)=>{x.fillStyle='#b3efb8';x.beginPath();x.arc(px(i),py(+e.weight),3.5,0,Math.PI*2);x.fill()});x.fillStyle='#9aa99e';x.textAlign='right';x.fillText(fmt(max),22,12);x.fillText(fmt(min),22,h-8)}
+function resetForm(){document.getElementById('entryForm').reset();document.getElementById('editId').value='';document.getElementById('date').value=new Date().toLocaleDateString('en-CA');document.getElementById('formTitle').textContent='إضافة تسجيل يومي';document.getElementById('saveBtn').textContent='حفظ التسجيل'}
+document.getElementById('entryForm').addEventListener('submit',e=>{e.preventDefault();const id=document.getElementById('editId').value||String(Date.now());const obj={id,date:date.value,weight:Number(weight.value),calories:calories.value,water:water.value,activity:activity.value,sleep:sleep.value,waist:waist.value,mood:mood.value,notes:notes.value};const i=entries.findIndex(x=>x.id===id);if(i>=0)entries[i]=obj;else entries.push(obj);save();resetForm();toast('تم حفظ التسجيل');showPage('log')});
+function editEntry(id){const e=entries.find(x=>x.id===id);if(!e)return;showPage('log');for(const k of ['date','weight','calories','water','activity','sleep','waist','mood','notes'])document.getElementById(k).value=e[k]||'';document.getElementById('editId').value=id;document.getElementById('formTitle').textContent='تعديل التسجيل';document.getElementById('saveBtn').textContent='حفظ التعديلات';window.scrollTo({top:0,behavior:'smooth'})}
+function deleteEntry(id){if(!confirm('تحذف هذا التسجيل؟'))return;entries=entries.filter(x=>x.id!==id);save();toast('تم حذف التسجيل')}
+function clearAll(){if(!confirm('متأكد تريد حذف جميع السجلات؟ هذا الإجراء لا يمكن التراجع عنه.'))return;entries=[];save();toast('تم حذف السجلات')}
+function exportData(){const blob=new Blob([JSON.stringify({app:'PROJECT 79',version:1,entries},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='project79-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(ev){const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const data=JSON.parse(r.result);if(!Array.isArray(data.entries))throw 0;if(!confirm('استيراد السجلات؟ سيتم استبدال السجلات الحالية.'))return;entries=data.entries;save();toast('تم الاستيراد')}catch(e){alert('ملف النسخة الاحتياطية غير صالح')}ev.target.value=''};r.readAsText(f)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(s){const t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
+document.getElementById('date').value=new Date().toLocaleDateString('en-CA');window.addEventListener('resize',drawChart);render();
+</script>
+</body></html>
